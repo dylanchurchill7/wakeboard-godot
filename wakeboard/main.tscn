@@ -1,0 +1,55 @@
+[gd_scene load_steps=8 format=3 uid="uid://0nt2y1wsay6g"]
+
+[ext_resource type="Script" uid="uid://5t5bkdj3ilg5" path="res://boat.gd" id="1_ig7tw"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ig7tw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h2yge"]
+albedo_color = Color(0.3647059, 1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ig7tw"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ig7tw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
+albedo_color = Color(1, 0.14901961, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h2yge"]
+
+[node name="World3D" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.7071068, -0.45451948, 0.54167527, 0, 0.7660445, 0.64278764, -0.7071068, -0.45451948, 0.54167527, 0, 10.070899, 0)
+
+[node name="WaterPlane" type="StaticBody3D" parent="."]
+transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WaterPlane"]
+mesh = SubResource("PlaneMesh_ig7tw")
+surface_material_override/0 = SubResource("StandardMaterial3D_h2yge")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WaterPlane"]
+transform = Transform3D(1.9999995, 0, 0, 0, 0.09999997, 0, 0, 0, 1.9999995, 0, -0.049114194, 0)
+shape = SubResource("BoxShape3D_ig7tw")
+debug_color = Color(0.9607843, 0, 0.50980395, 1)
+
+[node name="Boat" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9049349, 0)
+script = ExtResource("1_ig7tw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Boat"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.419549, 0)
+mesh = SubResource("BoxMesh_ig7tw")
+surface_material_override/0 = SubResource("StandardMaterial3D_0xm2m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Boat"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42427206, 0)
+shape = SubResource("BoxShape3D_h2yge")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Boat"]
+transform = Transform3D(1, 0, 0, 0, 0.9848077, 0.17364818, 0, -0.17364818, 0.9848077, 0, 3, 0)
+spring_length = 8.0
+
+[node name="Camera3D" type="Camera3D" parent="Boat/SpringArm3D"]
+transform = Transform3D(1, 0, 0, 0, 0.98480785, -0.1736482, 0, 0.1736482, 0.98480785, 0, 2.2088194, 16.357273)
+fov = 69.75729
